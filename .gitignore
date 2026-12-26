@@ -4,13 +4,43 @@ results/
 *.heic
 *.HEIC
 
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
 # Python
 .venv/
 __pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
 
-# macOS
-.DS_Store
-
-# Django: uploaded photos and database
+# Django: uploaded photos, database, collected and compiled files
 media/
+staticfiles/
 *.sqlite3
+*.sqlite3-*
+*.mo
+*.log
+
+# Machine learning: datasets, checkpoints and downloaded models
+data/
+datasets/
+checkpoints/
+runs/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+
+# Editors and operating system (the shared .vscode settings are committed)
+.idea/
+*.swp
+.DS_Store

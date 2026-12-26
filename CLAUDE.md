@@ -1,0 +1,5 @@
+- Do not assume memory use or speed on the GTX 1060; they have not been measured.
+- `web/` and `spikes/tryon/` are separate uv projects: use `uv add`, `uv sync` and `uv run`, and keep torch pinned (the GTX 1060 needs the CUDA 12.6 build).
+- Keep the `PYTORCH_CUDA_ALLOC_CONF` line before any torch import in `tryon_test.py`.
+- Put personal photos in `photos/` and outputs in `results/`; both are git-ignored.
+- Python style is set in the root `ruff.toml`. After editing Python, run `uvx ruff format <files>` and `uvx ruff check <files>` from the repository root, only on the files you changed.
