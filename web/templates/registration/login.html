@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="panel">
+  <h1>{% translate "Log in" %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <p><button>{% translate "Log in" %}</button></p>
+  </form>
+</div>
+{% endblock %}

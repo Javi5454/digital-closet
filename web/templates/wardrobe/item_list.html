@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<p><a class="button" href="{% url 'wardrobe:add' %}">{% translate "Add clothing" %}</a></p>
+<ul class="grid">
+  {% for item in items %}
+    <li class="card">
+      <img src="{% url 'wardrobe:image' item.pk %}" alt="{{ item.name }}" loading="lazy">
+      <div>
+        <strong>{{ item.name }}</strong><br>
+        <span class="muted">{{ item.get_category_display }}</span><br>
+        <a href="{% url 'wardrobe:delete' item.pk %}">{% translate "Delete" %}</a>
+      </div>
+    </li>
+  {% empty %}
+    <li class="muted">{% translate "Your closet is empty. Add your first item." %}</li>
+  {% endfor %}
+</ul>
+{% endblock %}

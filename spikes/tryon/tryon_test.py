@@ -42,8 +42,10 @@ L_SHOE, R_SHOE, FACE, L_LEG, R_LEG, L_ARM, R_ARM, BAG, SCARF = range(9, 18)
 MASK_RULES = {
     "upper": ([UPPER, DRESS, L_ARM, R_ARM], [HAT, HAIR, GLASSES, FACE, SKIRT, PANTS, BAG]),
     "lower": ([SKIRT, PANTS, BELT, L_LEG, R_LEG], [HAIR, FACE, UPPER, L_SHOE, R_SHOE, BAG]),
-    "overall": ([UPPER, DRESS, SKIRT, PANTS, BELT, L_ARM, R_ARM, L_LEG, R_LEG],
-                [HAT, HAIR, GLASSES, FACE, L_SHOE, R_SHOE, BAG]),
+    "overall": (
+        [UPPER, DRESS, SKIRT, PANTS, BELT, L_ARM, R_ARM, L_LEG, R_LEG],
+        [HAT, HAIR, GLASSES, FACE, L_SHOE, R_SHOE, BAG],
+    ),
 }
 
 
@@ -72,7 +74,8 @@ def make_mask(person, garment_type):
     with torch.inference_mode():
         logits = model(**processor(images=person, return_tensors="pt")).logits
     logits = torch.nn.functional.interpolate(
-        logits, size=person.size[::-1], mode="bilinear", align_corners=False)
+        logits, size=person.size[::-1], mode="bilinear", align_corners=False
+    )
     labels = logits.argmax(dim=1)[0].numpy()
 
     repaint, protect = MASK_RULES[garment_type]
@@ -81,12 +84,15 @@ def make_mask(person, garment_type):
     # chest and other gaps, so a new neckline does not copy the old one.
     filled = np.array(mask)
     # Only down to the lowest pixel of the clothes being replaced
-    rows = np.flatnonzero(np.isin(labels, repaint).any(axis=1) if garment_type != "upper"
-                          else np.isin(labels, [UPPER, DRESS]).any(axis=1))
-    for row in filled[:rows[-1] + 1] if rows.size else []:
+    rows = np.flatnonzero(
+        np.isin(labels, repaint).any(axis=1)
+        if garment_type != "upper"
+        else np.isin(labels, [UPPER, DRESS]).any(axis=1)
+    )
+    for row in filled[: rows[-1] + 1] if rows.size else []:
         white = np.flatnonzero(row)
         if white.size:
-            row[white[0]:white[-1] + 1] = 255
+            row[white[0] : white[-1] + 1] = 255
     mask = Image.fromarray(filled)
     # Grow the mask so the new garment can have a different shape from the old one
     mask = mask.filter(ImageFilter.MaxFilter(21))
@@ -113,8 +119,9 @@ def load_unet():
     unet = UNet2DConditionModel.from_pretrained(BASE_REPO, revision=BASE_REVISION, subfolder="unet")
 
     # Replace the self-attention weights with the ones CatVTON trained for try-on
-    folder = snapshot_download(CATVTON_REPO, revision=CATVTON_REVISION,
-                               allow_patterns=["dresscode-16k-512/attention/*"])
+    folder = snapshot_download(
+        CATVTON_REPO, revision=CATVTON_REVISION, allow_patterns=["dresscode-16k-512/attention/*"]
+    )
     weights = load_file(Path(folder) / "dresscode-16k-512" / "attention" / "model.safetensors")
     # The file numbers the 16 self-attention layers 0, 8, 16, ... (the authors'
     # code counted their sub-modules too), so we translate that to 0, 1, 2, ...
@@ -123,7 +130,8 @@ def load_unet():
         index, rest = key.split(".", 1)
         renamed[f"{int(index) // 8}.{rest}"] = value
     attention = torch.nn.ModuleList(
-        [module for name, module in unet.named_modules() if name.endswith("attn1")])
+        [module for name, module in unet.named_modules() if name.endswith("attn1")]
+    )
     attention.load_state_dict(renamed)  # fails if anything is missing or does not fit
 
     # CatVTON uses no text prompt, so the weights of the text cross-attention
@@ -149,7 +157,9 @@ def try_on(person, garment, mask, args, device):
 
     vae = AutoencoderKL.from_pretrained(VAE_REPO).eval()
     unet = load_unet().to(dtype=dtype)
-    scheduler = DDIMScheduler.from_pretrained(BASE_REPO, revision=BASE_REVISION, subfolder="scheduler")
+    scheduler = DDIMScheduler.from_pretrained(
+        BASE_REPO, revision=BASE_REVISION, subfolder="scheduler"
+    )
 
     image = to_tensor(person)
     mask_t = (torch.from_numpy(np.array(mask, dtype=np.float32) / 255.0) >= 0.5).float()[None, None]
@@ -165,7 +175,8 @@ def try_on(person, garment, mask, args, device):
 
     person_latent, garment_latent = person_latent.to(dtype), garment_latent.to(dtype)
     mask_latent = torch.nn.functional.interpolate(
-        mask_t, size=person_latent.shape[-2:], mode="nearest").to(device, dtype)
+        mask_t, size=person_latent.shape[-2:], mode="nearest"
+    ).to(device, dtype)
 
     # CatVTON's idea: stack person and garment into one tall picture
     condition = torch.cat([person_latent, garment_latent], dim=2)
@@ -182,6 +193,7 @@ def try_on(person, garment, mask, args, device):
         unet.to(device)
 
     for i, t in enumerate(scheduler.timesteps, start=1):
+
         def predict_noise(cond):
             model_input = torch.cat([latents, mask_latent, cond], dim=1)
             return unet(model_input, t, encoder_hidden_states=None, return_dict=False)[0]

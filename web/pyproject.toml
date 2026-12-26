@@ -1,0 +1,10 @@
+[project]
+name = "digital-closet-web"
+version = "0.1.0"
+description = "Django app of the digital closet"
+requires-python = "==3.12.*"
+dependencies = [
+    "django>=5.2,<5.3",
+    "pillow",
+    "pillow-heif",
+]

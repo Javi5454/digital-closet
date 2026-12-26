@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="panel">
+  <h1>{% translate "Add clothing" %}</h1>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form }}
+    <p><button>{% translate "Save" %}</button> <a href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a></p>
+  </form>
+</div>
+{% endblock %}

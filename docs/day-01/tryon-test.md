@@ -53,30 +53,18 @@ Her photos stay on your own machines. `.gitignore` already keeps `photos/` out o
 
 ## 4. Install
 
-Run these inside the `tryon` folder:
+`tryon` is a **uv project**: `pyproject.toml` lists what it needs and `uv.lock` pins the exact versions. Inside the folder, run:
 
 ```bash
-uv venv --python 3.12
+uv sync
 ```
 
-```bash
-source .venv/bin/activate
-```
-
-```bash
-uv pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
-```
-
-```bash
-uv pip install -r requirements.txt
-```
-
-The PyTorch version matters: many newer builds no longer support your card.
+This creates `.venv` with Python 3.12 and installs everything. On Linux it picks the PyTorch build for CUDA 12.6, because many newer builds no longer support your card. Then `uv run` runs a command in that environment, with no need to activate it.
 
 Check that PyTorch can really compute on the GPU:
 
 ```bash
-python -c "import torch; x = torch.ones(8, 8, device='cuda'); print(torch.cuda.get_device_name(), (x @ x).sum().item())"
+uv run python -c "import torch; x = torch.ones(8, 8, device='cuda'); print(torch.cuda.get_device_name(), (x @ x).sum().item())"
 ```
 
 Expected: the card's name and `512.0`.
@@ -86,7 +74,7 @@ Expected: the card's name and `512.0`.
 First only the mask, which is quick and runs on the CPU:
 
 ```bash
-python tryon_test.py --person photos/her.jpg --garment photos/top.jpg --type upper --mask-only
+uv run tryon_test.py --person photos/her.jpg --garment photos/top.jpg --type upper --mask-only
 ```
 
 Open `results/mask.png`. White is what will be repainted. It should cover the current top, the chest and the arms, but not the face. The mask matters a lot: in testing, when it left the chest out, the new top copied the old neckline.
@@ -96,7 +84,7 @@ A warning about `unsafe serialization` is expected: the base model is only publi
 Then the real test. In a second terminal, run `watch -n 1 nvidia-smi` to see the memory move.
 
 ```bash
-python tryon_test.py --person photos/her.jpg --garment photos/top.jpg --type upper
+uv run tryon_test.py --person photos/her.jpg --garment photos/top.jpg --type upper
 ```
 
 ## 6. If something fails

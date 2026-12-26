@@ -34,7 +34,33 @@ Everything runs on our own hardware: a Linux server with a GTX 1060 3GB for the 
 
 ## Try-on test
 
-`spikes/tryon` checks whether virtual try-on fits on the server. Follow the [day 1 guide](docs/guides/day-01-tryon-test.md), and see [how the script works](docs/guides/day-01-script-explained.md).
+`spikes/tryon` checks whether virtual try-on fits on the server. Follow the [day 1 guide](docs/day-01/tryon-test.md), and see [how the script works](docs/day-01/script-explained.md).
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| [`docs/`](docs/README.md) | Guides, one folder per day |
+| `spikes/` | Throwaway experiments, such as the try-on test |
+| `web/` | The Django app (only the page templates so far) |
+
+## Working on it
+
+`web/` and `spikes/tryon/` are separate [uv](https://docs.astral.sh/uv/) projects, each with its own environment. Inside either folder, `uv sync` installs it and `uv run <command>` runs things in it.
+
+## Code style
+
+[Ruff](https://docs.astral.sh/ruff/) formats and checks all the Python, with the rules in [`ruff.toml`](ruff.toml): double quotes, lines of up to 100 characters and sorted imports. From the repository root:
+
+```bash
+uvx ruff format .
+```
+
+```bash
+uvx ruff check --fix .
+```
+
+In VS Code, install the recommended Ruff extension and files are formatted when you save.
 
 ## Privacy
 

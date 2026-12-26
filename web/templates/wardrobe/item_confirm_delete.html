@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block content %}
+<div class="panel">
+  <h1>{% translate "Delete this item?" %}</h1>
+  <p>{{ item.name }}</p>
+  <form method="post">
+    {% csrf_token %}
+    <button>{% translate "Delete" %}</button> <a href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a>
+  </form>
+</div>
+{% endblock %}

@@ -10,3 +10,7 @@ __pycache__/
 
 # macOS
 .DS_Store
+
+# Django: uploaded photos and database
+media/
+*.sqlite3

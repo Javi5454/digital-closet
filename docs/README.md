@@ -1,0 +1,9 @@
+# Guides
+
+One folder per day of the plan. Read them in order.
+
+| Day | Guide | What you get |
+|---|---|---|
+| 1 | [Try-on test](day-01/tryon-test.md) | Virtual try-on running on the server |
+| 1 | [How the script works](day-01/script-explained.md) | The ideas behind the try-on code |
+| 2 | [Django, users and uploads](day-02/django.md) | Login, roles and a wardrobe with photos |
