@@ -1,0 +1,12 @@
+# Personal photos and renders must never be committed
+photos/
+results/
+*.heic
+*.HEIC
+
+# Python
+.venv/
+__pycache__/
+
+# macOS
+.DS_Store
