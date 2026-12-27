@@ -1,5 +1,7 @@
 # Guides
 
+The whole plan is in the [roadmap](roadmap.md).
+
 One folder per day of the plan. Read them in order.
 
 | Day | Guide | What you get |

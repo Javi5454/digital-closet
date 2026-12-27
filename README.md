@@ -2,7 +2,7 @@
 
 A self-hosted wardrobe app with AI: upload your clothes, get outfit suggestions and see yourself wearing them. It is also a project for learning machine learning and deep learning.
 
-**Status:** early. Only the virtual try-on test exists so far.
+**Status:** accounts and the wardrobe work; try-on runs as a separate test. See the [roadmap](docs/roadmap.md) for what comes next.
 
 ## Planned features
 
@@ -42,7 +42,7 @@ Everything runs on our own hardware: a Linux server with a GTX 1060 3GB for the 
 |---|---|
 | [`docs/`](docs/README.md) | Guides, one folder per day |
 | `spikes/` | Throwaway experiments, such as the try-on test |
-| `web/` | The Django app (only the page templates so far) |
+| `web/` | The Django app |
 
 ## Working on it
 
