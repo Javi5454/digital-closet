@@ -208,9 +208,13 @@ This development server is only for your home network, never for the internet. D
 ## Questions
 
 1. Why must the custom user model exist before the first migration?
+> Because without, the first migration points to an original table and after migrating it would not be fixed.
 2. What could go wrong if the form included `owner`?
+> Privacy. The server must decide the privacy rules, not the frontend.
 3. Why 404 and not 403 for another user's item?
+> Avoid giving extra info.
 4. Deleting an item removes its database row. Does it remove the image file? Find out, and fix it if not.
+> Fixed
 
 ## Send me
 

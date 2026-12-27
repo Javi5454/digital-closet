@@ -1,12 +1,17 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% block title %}{% translate "Delete this item?" %}{% endblock %}
 {% block content %}
-<div class="panel">
-  <h1>{% translate "Delete this item?" %}</h1>
-  <p>{{ item.name }}</p>
-  <form method="post">
+<div class="sheet">
+  <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="">
+  <div>
+    <h1>{% translate "Delete this item?" %}</h1>
+    <p class="muted">{% blocktranslate with name=item.name %}“{{ name }}” and its photo will be deleted. This cannot be undone.{% endblocktranslate %}</p>
+  </div>
+  <form method="post" class="stack">
     {% csrf_token %}
-    <button>{% translate "Delete" %}</button> <a href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a>
+    <button class="button danger wide">{% translate "Delete" %}</button>
+    <a class="button quiet wide" href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a>
   </form>
 </div>
 {% endblock %}

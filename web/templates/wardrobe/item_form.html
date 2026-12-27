@@ -1,12 +1,59 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
+{% block title %}{% if form.instance.pk %}{% translate "Edit clothing" %}{% else %}{% translate "Add clothing" %}{% endif %}{% endblock %}
 {% block content %}
-<div class="panel">
-  <h1>{% translate "Add clothing" %}</h1>
-  <form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{ form }}
-    <p><button>{% translate "Save" %}</button> <a href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a></p>
-  </form>
-</div>
+<h1>{% if form.instance.pk %}{% translate "Edit clothing" %}{% else %}{% translate "Add clothing" %}{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="editor">
+  {% csrf_token %}
+  <div>
+    <div class="photo" data-photo-picker data-no-preview="{% translate 'This browser cannot preview this photo, but you can save it.' %}">
+      <div class="photo-hint" {% if form.instance.pk %}hidden{% endif %}>
+        {% include "wardrobe/icons/camera.html" %}
+        <strong>{% translate "Add a photo" %}</strong>
+        <span class="muted">{% translate "Take one or choose it from your library" %}</span>
+      </div>
+      <img {% if form.instance.pk %}src="{% url 'wardrobe:image' form.instance.pk %}?v={{ form.instance.updated_at|date:'U' }}"{% else %}hidden{% endif %} alt="{% translate 'Photo preview' %}">
+      <span class="photo-change" aria-hidden="true" {% if not form.instance.pk %}hidden{% endif %}>{% translate "Change photo" %}</span>
+      {{ form.image }}
+    </div>
+    {{ form.image.errors }}
+  </div>
+
+  <div class="fields">
+    {{ form.non_field_errors }}
+    <div>
+      <div class="group">
+        <div class="row"><label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>{{ form.name }}</div>
+        <div class="row"><label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>{{ form.category }}</div>
+      </div>
+      {{ form.name.errors }}{{ form.category.errors }}
+    </div>
+    <fieldset>
+      <legend>{% translate "Seasons" %}</legend>
+      <div class="chips">
+        <label>{{ form.spring }}{{ form.spring.label }}</label>
+        <label>{{ form.summer }}{{ form.summer.label }}</label>
+        <label>{{ form.autumn }}{{ form.autumn.label }}</label>
+        <label>{{ form.winter }}{{ form.winter.label }}</label>
+      </div>
+    </fieldset>
+    {% if form.occasions.field.queryset %}
+      <fieldset>
+        <legend>{{ form.occasions.label }}</legend>
+        <div class="chips">
+          {% for option in form.occasions %}<label>{{ option.tag }}{{ option.choice_label|capfirst }}</label>{% endfor %}
+        </div>
+        {{ form.occasions.errors }}
+      </fieldset>
+    {% endif %}
+    <div class="stack">
+      <button class="button wide">{% translate "Save" %}</button>
+      <a class="button quiet wide" href="{% url 'wardrobe:list' %}">{% translate "Cancel" %}</a>
+      {% if form.instance.pk %}
+        <a class="button danger wide" href="{% url 'wardrobe:delete' form.instance.pk %}">{% translate "Delete" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</form>
 {% endblock %}
+{% block scripts %}<script src="{% static 'wardrobe/photo-picker.js' %}" defer></script>{% endblock %}

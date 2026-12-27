@@ -1,19 +1,32 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% block content %}
-<p><a class="button" href="{% url 'wardrobe:add' %}">{% translate "Add clothing" %}</a></p>
-<ul class="grid">
-  {% for item in items %}
-    <li class="card">
-      <img src="{% url 'wardrobe:image' item.pk %}" alt="{{ item.name }}" loading="lazy">
-      <div>
-        <strong>{{ item.name }}</strong><br>
-        <span class="muted">{{ item.get_category_display }}</span><br>
-        <a href="{% url 'wardrobe:delete' item.pk %}">{% translate "Delete" %}</a>
-      </div>
-    </li>
-  {% empty %}
-    <li class="muted">{% translate "Your closet is empty. Add your first item." %}</li>
-  {% endfor %}
-</ul>
+{% if items %}
+  <div class="heading">
+    <div>
+      <h1>{% translate "My closet" %}</h1>
+      <p class="muted">{% blocktranslate count total=items|length %}{{ total }} item{% plural %}{{ total }} items{% endblocktranslate %}</p>
+    </div>
+    <a class="button" href="{% url 'wardrobe:add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "Add clothing" %}</a>
+  </div>
+  <ul class="grid">
+    {% for item in items %}
+      <li>
+        <a class="card" href="{% url 'wardrobe:edit' item.pk %}">
+          {# The version changes on every edit, so the browser never shows an old photo #}
+          <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="" loading="lazy">
+          <strong>{{ item.name }}</strong>
+          <span class="muted">{{ item.get_category_display }}</span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <div class="empty">
+    {% include "wardrobe/icons/hanger.html" %}
+    <h1>{% translate "Your closet is empty" %}</h1>
+    <p class="muted">{% translate "Take a photo of a garment to add your first item." %}</p>
+    <a class="button" href="{% url 'wardrobe:add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "Add clothing" %}</a>
+  </div>
+{% endif %}
 {% endblock %}

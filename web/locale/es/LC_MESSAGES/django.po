@@ -1,0 +1,179 @@
+# Spanish translation of digital-closet
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 11:23+0000\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: templates/base.html:10 templates/base.html:17
+#: templates/registration/login.html:7 templates/wardrobe/item_list.html:7
+msgid "My closet"
+msgstr "Mi armario"
+
+#: templates/base.html:18
+msgid "Dark mode"
+msgstr "Modo oscuro"
+
+#: templates/base.html:33
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+#: templates/registration/login.html:3 templates/registration/login.html:18
+msgid "Log in"
+msgstr "Iniciar sesión"
+
+#: templates/wardrobe/item_confirm_delete.html:3
+#: templates/wardrobe/item_confirm_delete.html:8
+msgid "Delete this item?"
+msgstr "¿Eliminar esta prenda?"
+
+#: templates/wardrobe/item_confirm_delete.html:9
+#, python-format
+msgid "“%(name)s” and its photo will be deleted. This cannot be undone."
+msgstr "Se eliminarán «%(name)s» y su foto. Esta acción no se puede deshacer."
+
+#: templates/wardrobe/item_confirm_delete.html:13
+#: templates/wardrobe/item_form.html:53
+msgid "Delete"
+msgstr "Eliminar"
+
+#: templates/wardrobe/item_confirm_delete.html:14
+#: templates/wardrobe/item_form.html:51
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: templates/wardrobe/item_form.html:3 templates/wardrobe/item_form.html:5
+msgid "Edit clothing"
+msgstr "Editar prenda"
+
+#: templates/wardrobe/item_form.html:3 templates/wardrobe/item_form.html:5
+#: templates/wardrobe/item_list.html:10 templates/wardrobe/item_list.html:29
+msgid "Add clothing"
+msgstr "Añadir prenda"
+
+#: templates/wardrobe/item_form.html:9
+msgid "This browser cannot preview this photo, but you can save it."
+msgstr "Este navegador no puede mostrar esta foto, pero puedes guardarla."
+
+#: templates/wardrobe/item_form.html:12
+msgid "Add a photo"
+msgstr "Añade una foto"
+
+#: templates/wardrobe/item_form.html:13
+msgid "Take one or choose it from your library"
+msgstr "Hazla ahora o elígela de tu fototeca"
+
+#: templates/wardrobe/item_form.html:15
+msgid "Photo preview"
+msgstr "Vista previa de la foto"
+
+#: templates/wardrobe/item_form.html:16
+msgid "Change photo"
+msgstr "Cambiar foto"
+
+#: templates/wardrobe/item_form.html:32
+msgid "Seasons"
+msgstr "Temporadas"
+
+#: templates/wardrobe/item_form.html:50
+msgid "Save"
+msgstr "Guardar"
+
+#: templates/wardrobe/item_list.html:8
+#, python-format
+msgid "%(total)s item"
+msgid_plural "%(total)s items"
+msgstr[0] "%(total)s prenda"
+msgstr[1] "%(total)s prendas"
+
+#: templates/wardrobe/item_list.html:27
+msgid "Your closet is empty"
+msgstr "Tu armario está vacío"
+
+#: templates/wardrobe/item_list.html:28
+msgid "Take a photo of a garment to add your first item."
+msgstr "Haz una foto a una prenda para añadirla a tu armario."
+
+#: wardrobe/forms.py:47
+msgid "Invalid image file."
+msgstr "No se ha podido leer la imagen."
+
+#: wardrobe/models.py:9
+msgid "daily"
+msgstr "diario"
+
+#: wardrobe/models.py:9
+msgid "work"
+msgstr "trabajo"
+
+#: wardrobe/models.py:9
+msgid "dinner"
+msgstr "cena"
+
+#: wardrobe/models.py:14 wardrobe/models.py:40
+msgid "name"
+msgstr "nombre"
+
+#: wardrobe/models.py:31
+msgid "Top"
+msgstr "Parte de arriba"
+
+#: wardrobe/models.py:32
+msgid "Bottom"
+msgstr "Parte de abajo"
+
+#: wardrobe/models.py:33
+msgid "Dress"
+msgstr "Vestido"
+
+#: wardrobe/models.py:34
+msgid "Outerwear"
+msgstr "Abrigo"
+
+#: wardrobe/models.py:35
+msgid "Shoes"
+msgstr "Zapatos"
+
+#: wardrobe/models.py:36
+msgid "Bag"
+msgstr "Bolso"
+
+#: wardrobe/models.py:37
+msgid "Jewelry"
+msgstr "Joyería"
+
+#: wardrobe/models.py:38
+msgid "Accessory"
+msgstr "Accesorio"
+
+#: wardrobe/models.py:42
+msgid "category"
+msgstr "categoría"
+
+#: wardrobe/models.py:45
+msgid "occasions"
+msgstr "ocasiones"
+
+#: wardrobe/models.py:48
+msgid "spring"
+msgstr "primavera"
+
+#: wardrobe/models.py:49
+msgid "summer"
+msgstr "verano"
+
+#: wardrobe/models.py:50
+msgid "autumn"
+msgstr "otoño"
+
+#: wardrobe/models.py:51
+msgid "winter"
+msgstr "invierno"
+
+#: wardrobe/models.py:53
+msgid "image"
+msgstr "imagen"

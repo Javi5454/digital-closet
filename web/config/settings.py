@@ -33,6 +33,8 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "login"
 
+MEDIA_ROOT = BASE_DIR / "media"
+
 
 # Application definition
 
@@ -121,6 +123,8 @@ LANGUAGES = [
 TIME_ZONE = "UTC"
 
 USE_I18N = True
+
+LOCALE_PATHS = [BASE_DIR / "locale"]
 
 USE_TZ = True
 

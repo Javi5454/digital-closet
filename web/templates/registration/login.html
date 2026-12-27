@@ -1,13 +1,21 @@
 {% extends "base.html" %}
 {% load i18n %}
+{% block title %}{% translate "Log in" %}{% endblock %}
 {% block content %}
-<div class="panel">
-  <h1>{% translate "Log in" %}</h1>
-  <form method="post">
+<div class="sheet">
+  {% include "wardrobe/icons/hanger.html" %}
+  <h1>{% translate "My closet" %}</h1>
+  <form method="post" class="stack">
     {% csrf_token %}
-    {{ form }}
     <input type="hidden" name="next" value="{{ next }}">
-    <p><button>{% translate "Log in" %}</button></p>
+    <div class="group">
+      {% for field in form %}
+        <div class="row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}</div>
+      {% endfor %}
+    </div>
+    {{ form.non_field_errors }}
+    {% for field in form %}{{ field.errors }}{% endfor %}
+    <button class="button wide">{% translate "Log in" %}</button>
   </form>
 </div>
 {% endblock %}

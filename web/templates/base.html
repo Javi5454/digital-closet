@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n static %}
 <!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
 <html lang="{{ LANGUAGE_CODE }}">
@@ -6,50 +6,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#f2f2f7">
   <title>{% block title %}{% translate "My closet" %}{% endblock %}</title>
-  <style>
-    :root { --bg:#faf7f5; --card:#fff; --text:#2b2527; --muted:#7d7276; --accent:#a8456b; --line:#eadfe2; }
-    @media (prefers-color-scheme: dark) {
-      :root { --bg:#191517; --card:#241e21; --text:#f1eaec; --muted:#a99da1; --accent:#e58cae; --line:#3a3135; }
-    }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, system-ui, sans-serif; }
-    header, main { max-width:900px; margin:0 auto; padding:16px; }
-    header { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
-    header .brand { margin-right:auto; font-weight:700; font-size:1.2rem; color:var(--text); text-decoration:none; }
-    header form { margin:0; }
-    a { color:var(--accent); }
-    button, .button { font:inherit; border:0; border-radius:999px; padding:10px 18px; background:var(--accent); color:#fff; cursor:pointer; text-decoration:none; display:inline-block; }
-    button.plain { background:none; color:var(--accent); padding:6px; }
-    input:not([type=checkbox]), select { font:inherit; width:100%; padding:10px; border:1px solid var(--line); border-radius:10px; background:var(--card); color:var(--text); }
-    .panel { max-width:420px; margin:0 auto; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; padding:0; list-style:none; }
-    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
-    .card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; }
-    .card div { padding:8px 10px; }
-    .muted { color:var(--muted); font-size:.9rem; }
-    .errorlist { color:#d64545; padding-left:18px; }
-  </style>
+  <script src="{% static 'wardrobe/theme.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'wardrobe/app.css' %}">
 </head>
 <body>
-  <header>
-    <a class="brand" href="/">{% translate "My closet" %}</a>
-    <form action="{% url 'set_language' %}" method="post">
-      {% csrf_token %}
-      <input type="hidden" name="next" value="{{ request.get_full_path }}">
-      {% if LANGUAGE_CODE|slice:":2" == "es" %}
-        <button class="plain" name="language" value="en">English</button>
-      {% else %}
-        <button class="plain" name="language" value="es">Español</button>
-      {% endif %}
-    </form>
-    {% if user.is_authenticated %}
-      <form action="{% url 'logout' %}" method="post">
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="/">{% include "wardrobe/icons/hanger.html" %}<span>{% translate "My closet" %}</span></a>
+      <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="{% translate 'Dark mode' %}" title="{% translate 'Dark mode' %}" data-theme-switch>
+        <span>{% include "wardrobe/icons/sun.html" %}{% include "wardrobe/icons/moon.html" %}</span>
+      </button>
+      <form action="{% url 'set_language' %}" method="post">
         {% csrf_token %}
-        <button class="plain">{% translate "Log out" %}</button>
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        {% if LANGUAGE_CODE|slice:":2" == "es" %}
+          <button name="language" value="en" lang="en">English</button>
+        {% else %}
+          <button name="language" value="es" lang="es">Español</button>
+        {% endif %}
       </form>
-    {% endif %}
+      {% if user.is_authenticated %}
+        <form action="{% url 'logout' %}" method="post">
+          {% csrf_token %}
+          <button>{% translate "Log out" %}</button>
+        </form>
+      {% endif %}
+    </div>
   </header>
   <main>{% block content %}{% endblock %}</main>
+  {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -48,6 +48,20 @@ Everything runs on our own hardware: a Linux server with a GTX 1060 3GB for the 
 
 `web/` and `spikes/tryon/` are separate [uv](https://docs.astral.sh/uv/) projects, each with its own environment. Inside either folder, `uv sync` installs it and `uv run <command>` runs things in it.
 
+## Translations
+
+The app is in English and Spanish. The Spanish text is in `web/locale/es/LC_MESSAGES/django.po`. These commands need GNU gettext (`brew install gettext` on a Mac). From `web/`, collect new text after changing a template or a label:
+
+```bash
+uv run manage.py makemessages -l es --ignore .venv
+```
+
+Fill in the empty `msgstr` lines, then compile. The compiled `.mo` file is not in git, so run this after cloning too:
+
+```bash
+uv run manage.py compilemessages --ignore .venv
+```
+
 ## Code style
 
 [Ruff](https://docs.astral.sh/ruff/) formats and checks all the Python, with the rules in [`ruff.toml`](ruff.toml): double quotes, lines of up to 100 characters and sorted imports. From the repository root:
