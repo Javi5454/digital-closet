@@ -1,0 +1,91 @@
+{# Decoration only. Every garment is 240 units wide and its hook hangs at x = 120 #}
+<div class="closet" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="hook" fill="none" stroke="var(--metal)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M108 21a12 12 0 1 1 17 11c-4 2-5 5-5 9v13"/>
+      </g>
+      <g id="hanger">
+        <use href="#hook"/>
+        <path d="M120 54 52 92M120 54l68 38" fill="none" stroke="var(--wood)" stroke-width="9" stroke-linecap="round"/>
+      </g>
+      <g id="clips">
+        <use href="#hook"/>
+        <path d="M120 54v22M58 78h124" fill="none" stroke="var(--metal)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M72 72h14v32H72zM154 72h14v32h-14z" fill="var(--wood)"/>
+      </g>
+      <pattern id="stripes" width="240" height="26" patternUnits="userSpaceOnUse"><path d="M0 0h240v10H0z" fill="#23407f"/></pattern>
+    </defs>
+  </svg>
+  <div class="rail"></div>
+  <div class="garments">
+    <svg viewBox="0 0 240 480">
+      <path d="M66 96h108l16 356h-60l-10-236-10 236H50z" fill="#2f5fd0"/>
+      <path d="M120 96h54l16 356h-60l-10-236z" fill="#2349a8"/>
+      <path d="M66 96h108l1 22H65z" fill="#1d3d90"/>
+      <path d="M86 124 76 448M154 124l10 324M120 118v60c0 14-6 22-14 24" fill="none" stroke="#a9c3ff" stroke-opacity=".45" stroke-width="2.5"/>
+      <use href="#clips"/>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <use href="#hanger"/>
+      <path d="M88 70c-20 6-40 14-50 28L12 164l40 18 14-30-3 150c38 9 76 9 114 0l-3-150 14 30 40-18-26-66c-10-14-30-22-50-28-8 24-56 24-64 0Z" fill="#fffaf2"/>
+      <path d="M88 70c-20 6-40 14-50 28L12 164l40 18 14-30-3 150c38 9 76 9 114 0l-3-150 14 30 40-18-26-66c-10-14-30-22-50-28-8 24-56 24-64 0Z" fill="url(#stripes)"/>
+      <path d="M152 70c20 6 40 14 50 28l26 66-40 18-14-30 3 150c-12 3-24 5-36 6 14-60 20-150 11-238Z" fill="#14264f" fill-opacity=".2"/>
+      <path d="M88 70c8 24 56 24 64 0" fill="none" stroke="#23407f" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <use href="#hanger"/>
+      <path d="M82 76c2 24-4 42-14 56 14 18 20 38 16 62-14 78-40 154-56 240 26 20 44 2 62 12s40 10 60 0 36 8 62-12c-16-86-42-162-56-240-4-24 2-44 16-62-10-14-16-32-14-56l-12-5c-2 28-12 42-26 42S96 99 94 71Z" fill="#ffcf4d"/>
+      <path d="M158 76c-2 24 4 42 14 56-14 18-20 38-16 62 14 78 40 154 56 240-26 20-44 2-62 12-10 5-20 7-30 7 22-90 30-170 14-256 4-30 4-70 12-126Z" fill="#eaa52b"/>
+      <path d="M84 188c24 8 48 8 72 0l2 18c-26 8-50 8-76 0Z" fill="#d12f68"/>
+      <path d="M94 226c-8 70-24 140-38 212M112 230c-2 76-8 144-16 214" fill="none" stroke="#c98412" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <use href="#hanger"/>
+      <path d="M86 70c-24 6-44 16-52 34L10 286l42 8 14-110-2 118c36 8 76 8 112 0l-2-118 14 110 42-8-24-182c-8-18-28-28-52-34-8 22-60 22-68 0Z" fill="#8fd0ee"/>
+      <path d="M154 70c24 6 44 16 52 34l24 182-42 8-14-110 2 118c-10 2-22 4-34 5 12-80 16-160 12-237Z" fill="#5caed6"/>
+      <path d="M86 70c8 22 60 22 68 0" fill="none" stroke="#3f8fb8" stroke-width="10" stroke-linecap="round"/>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <use href="#hanger"/>
+      <path d="M92 68c-26 6-46 16-54 36-14 50-22 124-26 208l40 6 12-124c0 100-6 184-12 266 44 10 92 10 136 0-6-82-12-166-12-266l12 124 40-6c-4-84-12-158-26-208-8-20-28-30-54-36l-28 30Z" fill="#d12f68"/>
+      <path d="M148 68c26 6 46 16 54 36 14 50 22 124 26 208l-40 6-12-124c0 100 6 184 12 266-22 5-45 7-68 7V190Z" fill="#a81f51"/>
+      <path d="m92 68 28 122 28-122 22 12-10 46-40 74-40-74-10-46Z" fill="#ef5f90"/>
+      <path d="m148 68 22 12-10 46-40 74v-10Z" fill="#c93a6d"/>
+      <path d="M120 200v266" stroke="#7d1239" stroke-width="3"/>
+      <path d="M72 316h32M136 316h32" stroke="#7d1239" stroke-width="6" stroke-linecap="round"/>
+      <g fill="#ffcf4d"><circle cx="107" cy="226" r="6"/><circle cx="107" cy="264" r="6"/><circle cx="133" cy="226" r="6"/><circle cx="133" cy="264" r="6"/></g>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <path d="M68 96h104l42 230c-14 10-22-4-34 4s-24-4-36 2-24 4-36-2-24 2-36-6-22 8-46-2Z" fill="#23315e"/>
+      <path d="m92 118-14 212M112 118l-4 214M134 118l8 212M154 118l24 208" stroke="#4d629f" stroke-width="4" stroke-linecap="round"/>
+      <path d="M150 96h22l42 230c-10 6-18 0-26 2Z" fill="#141d3d"/>
+      <path d="M68 96h104l4 20H64Z" fill="#141d3d"/>
+      <use href="#clips"/>
+    </svg>
+    <svg viewBox="0 0 240 480">
+      <use href="#hanger"/>
+      <path d="M90 70c-24 6-44 14-52 32L14 270l38 8 14-96-4 172c38 12 78 12 116 0l-4-172 14 96 38-8-24-168c-8-18-28-26-52-32l-30 22Z" fill="#fff"/>
+      <path d="M150 70c24 6 44 14 52 32l24 168-38 8-14-96 4 172c-18 6-38 9-58 9V92Z" fill="#e4dcea"/>
+      <path d="m90 70 30 24-20 26-22-40ZM150 70l-30 24 20 26 22-40Z" fill="#f6f1f8" stroke="#c9bcd3" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M120 96v266" stroke="#c9bcd3" stroke-width="2.5"/>
+      <g fill="#a995b8"><circle cx="126" cy="150" r="4"/><circle cx="126" cy="196" r="4"/><circle cx="126" cy="242" r="4"/><circle cx="126" cy="288" r="4"/></g>
+    </svg>
+  </div>
+  <div class="floor">
+    <svg class="boots" viewBox="0 0 220 130">
+      <path d="M8 122h206v6H8z" fill="#000" fill-opacity=".22"/>
+      <path d="M96 10h50c-2 34 0 52 14 62 18 10 42 12 44 34v14H98c4-40 4-74-2-110Z" fill="#5f2a1c"/>
+      <path d="M26 14h52c-2 34 0 50 14 60 18 10 44 12 46 34v12H28c4-38 4-72-2-106Z" fill="#b4532f"/>
+      <path d="M26 14h52l-1 14H28Z" fill="#dd7c4f"/><path d="M28 114h110v10H28z" fill="#3c170f"/><path d="M44 36c2 24 2 44 0 66" fill="none" stroke="#dd7c4f" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <svg class="bag" viewBox="0 0 200 180">
+      <path d="M10 172h184v6H10z" fill="#000" fill-opacity=".22"/>
+      <path d="M62 74c0-84 76-84 76 0" fill="none" stroke="#8a5a00" stroke-width="9"/>
+      <path d="M30 70h140l18 92c1 6-2 10-8 10H20c-6 0-9-4-8-10Z" fill="#ffcf4d"/>
+      <path d="M130 70h40l18 92c1 6-2 10-8 10h-38c4-34 0-70-12-102Z" fill="#eaa52b"/>
+      <path d="M30 70h140l6 34c-40 26-112 26-152 0Z" fill="#ffe08a"/>
+      <circle cx="100" cy="122" r="9" fill="#d12f68"/>
+    </svg>
+  </div>
+</div>

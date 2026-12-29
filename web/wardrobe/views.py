@@ -49,4 +49,4 @@ def wardrobe_delete_item(request, pk):
 def wardrobe_get_image_item(request, pk):
     item = get_object_or_404(Item, pk=pk, owner=request.user)
 
-    return FileResponse(item.image.open("rb"), content_type="image/jpeg")
+    return FileResponse(item.cutout or item.image.open("rb"), content_type="image/jpeg")

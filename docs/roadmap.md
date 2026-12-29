@@ -1,6 +1,6 @@
 # Roadmap
 
-Where the project is going. **First version: January 6, 2027.** Updated on December 27, 2026.
+Where the project is going. **First version: January 6, 2027.** Updated on December 29, 2026.
 
 Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**, never its privacy or tests.
 
@@ -18,6 +18,8 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 
 ## Version 1
 
+**Logging, from phase 4 on:** the app records what it does, so problems can be debugged later. Each new feature adds its own log messages. Never log passwords, photos or exact locations.
+
 ### Phase 1: try-on test
 
 - [x] CatVTON running on the Mac and on the GTX 1060
@@ -31,9 +33,9 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 - [x] English and Spanish, light and dark design
 - [x] Tests for privacy and image cleanup
 
-### Phase 3: smart uploads
+### Phase 3: smart uploads ([guide](day-03/smart-uploads.md))
 
-- [ ] Remove the background of garment photos
+- [x] Remove the background of garment photos
 - [ ] Suggest category, season and occasion with FashionCLIP, which the user can correct
 - [ ] Store an **embedding** (a list of numbers describing the image) for each item
 - [ ] Filter the closet by category, season and occasion
@@ -48,6 +50,9 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 - [ ] Like and dislike
 - [ ] Upload a photo of an outfit
 - [ ] Weather for the phone's location
+- [ ] Set up Django `LOGGING`: to the console and to a file that rotates so it cannot fill the disk
+- [ ] Log errors with their traceback, and key events: logins, uploads, worn items and weather requests
+- [ ] Add the same logging to the upload worker from phase 3
 
 **You learn:** how to collect data that a model can learn from later.
 
@@ -56,6 +61,7 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 - [ ] Choose outfits that fit the occasion, season and weather
 - [ ] Penalise recently repeated combinations first, then repeated items
 - [ ] Adjust how soon things repeat using likes and dislikes
+- [ ] Log why each suggestion was chosen: its score and penalties
 
 **You learn:** scoring and ranking, and a simple baseline to compare future models with.
 
@@ -66,6 +72,7 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 - [ ] Progress bar, and saved renders that are never computed twice
 - [ ] Tops, bottoms and dresses on the body; shoes, bags and jewelry shown beside it
 - [ ] Choose the number of steps by comparing results (10 against 30)
+- [ ] Log each render: duration, steps, peak GPU memory and failures
 
 **You learn:** running a model as a service within 3 GB of memory.
 
@@ -74,6 +81,7 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 - [ ] New `SECRET_KEY` from an environment variable, `DEBUG` off, allowed hosts set
 - [ ] Production web server with HTTPS, starting automatically with the try-on worker
 - [ ] Automatic backups of the database and photos
+- [ ] Logs from the web server and workers kept on the server, with rotation checked
 - [ ] Installable on the iPhone home screen
 - [ ] Accounts created and a full test from a phone
 

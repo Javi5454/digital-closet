@@ -39,7 +39,7 @@ class Item(models.Model):
 
     name = models.CharField(_("name"), max_length=100)
     category = models.CharField(
-        _("category"), max_length=20, choices=Category.choices, default=Category.TOP
+        _("category"), max_length=20, choices=Category.choices, default="", blank=True
     )
     occasions = models.ManyToManyField(
         Occasion, verbose_name=_("occasions"), related_name="items", blank=True
@@ -57,6 +57,21 @@ class Item(models.Model):
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="items"
+    )
+
+    class Status(models.TextChoices):
+        PENDING = "PENDING", _("Pending")
+        READY = "READY", _("Ready")
+        FAILED = "FAILED", _("Failed")
+
+    status = models.CharField(
+        _("status"), max_length=10, choices=Status.choices, default=Status.PENDING
+    )
+
+    cutout = models.ImageField(_("cutout"), upload_to=get_item_image_upload_path, blank=True)
+
+    embedding = models.JSONField(
+        _("embedding"), null=True, blank=True, help_text=_("Embedding vector for the item")
     )
 
     def __str__(self):

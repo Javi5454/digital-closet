@@ -2,29 +2,34 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 11:23+0000\n"
+"POT-Creation-Date: 2026-12-29 09:35+0000\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: templates/base.html:10 templates/base.html:17
-#: templates/registration/login.html:7 templates/wardrobe/item_list.html:7
+#: templates/base.html:10 templates/base.html:18
+#: templates/registration/login.html:10 templates/wardrobe/item_list.html:7
 msgid "My closet"
 msgstr "Mi armario"
 
-#: templates/base.html:18
+#: templates/base.html:19
 msgid "Dark mode"
 msgstr "Modo oscuro"
 
-#: templates/base.html:33
+#: templates/base.html:34
 msgid "Log out"
 msgstr "Cerrar sesión"
 
-#: templates/registration/login.html:3 templates/registration/login.html:18
+#: templates/registration/login.html:3 templates/registration/login.html:25
 msgid "Log in"
 msgstr "Iniciar sesión"
+
+#: templates/registration/login.html:15
+msgctxt "login form"
+msgid "Username"
+msgstr "Usuario"
 
 #: templates/wardrobe/item_confirm_delete.html:3
 #: templates/wardrobe/item_confirm_delete.html:8
@@ -177,3 +182,31 @@ msgstr "invierno"
 #: wardrobe/models.py:53
 msgid "image"
 msgstr "imagen"
+
+#: wardrobe/models.py:63
+msgid "Pending"
+msgstr "Pendiente"
+
+#: wardrobe/models.py:64
+msgid "Ready"
+msgstr "Lista"
+
+#: wardrobe/models.py:65
+msgid "Failed"
+msgstr "Error"
+
+#: wardrobe/models.py:68
+msgid "status"
+msgstr "estado"
+
+#: wardrobe/models.py:71
+msgid "cutout"
+msgstr "imagen sin fondo"
+
+#: wardrobe/models.py:74
+msgid "embedding"
+msgstr "embedding"
+
+#: wardrobe/models.py:74
+msgid "Embedding vector for the item"
+msgstr "Vector de embedding de la prenda"

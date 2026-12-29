@@ -10,8 +10,9 @@
   <title>{% block title %}{% translate "My closet" %}{% endblock %}</title>
   <script src="{% static 'wardrobe/theme.js' %}"></script>
   <link rel="stylesheet" href="{% static 'wardrobe/app.css' %}">
+  {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="bar">
     <div class="bar-inner">
       <a class="brand" href="/">{% include "wardrobe/icons/hanger.html" %}<span>{% translate "My closet" %}</span></a>
