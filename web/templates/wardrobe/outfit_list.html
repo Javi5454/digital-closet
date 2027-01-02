@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load i18n static %}
+{% block title %}{% translate "Outfits" %}{% endblock %}
+{% block content %}
+{% if outfits or search %}
+  <div class="heading">
+    <div>
+      <h1>{% translate "Outfits" %}</h1>
+      <p class="muted">{% blocktranslate count total=outfits|length %}{{ total }} outfit{% plural %}{{ total }} outfits{% endblocktranslate %}</p>
+    </div>
+    <a class="button" href="{% url 'wardrobe:outfit_add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "New outfit" %}</a>
+  </div>
+  <form class="filters" autocomplete="off" data-filters>
+    {% translate "Search by outfit or clothing name" as search_label %}
+    {% include "wardrobe/search.html" with label=search_label %}
+    <noscript><button>{% translate "Filter" %}</button></noscript>
+  </form>
+  {% if not outfits %}
+    <div class="empty">
+      {% include "wardrobe/icons/hanger.html" %}
+      <h2>{% translate "No outfit matches your search" %}</h2>
+      <a class="button quiet" href="{% url 'wardrobe:outfit_list' %}">{% translate "Clear search" %}</a>
+    </div>
+  {% endif %}
+  <ul class="outfits">
+    {% for outfit in outfits %}
+      <li class="outfit" id="outfit-{{ outfit.pk }}">
+        <a href="{% url 'wardrobe:outfit_edit' outfit.pk %}">
+          {% if outfit.name %}<strong>{{ outfit.name }}</strong>{% endif %}
+          <div class="outfit-photos">
+            {% for item in outfit.items.all %}
+              <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="{{ item.name }}" loading="lazy">
+            {% empty %}
+              <p class="muted">{% translate "The clothes of this outfit were deleted." %}</p>
+            {% endfor %}
+          </div>
+        </a>
+        <div class="outfit-actions">
+          <p class="muted">
+            {% with total=outfit.wears.all|length %}
+              {% if total %}{% blocktranslate count total=total %}Worn {{ total }} time{% plural %}Worn {{ total }} times{% endblocktranslate %}{% else %}{% translate "Not worn yet" %}{% endif %}
+            {% endwith %}
+          </p>
+          <form action="{% url 'wardrobe:outfit_rate' outfit.pk %}{% if search %}?q={{ search|urlencode:'' }}{% endif %}" method="post">
+            {% csrf_token %}
+            {# Pressing the chosen one again removes the rating #}
+            <button class="rate" name="rating" value="{% if outfit.rating == 1 %}0{% else %}1{% endif %}" aria-pressed="{% if outfit.rating == 1 %}true{% else %}false{% endif %}" aria-label="{% translate 'Like' %}" title="{% translate 'Like' %}">{% include "wardrobe/icons/thumb.html" %}</button>
+            <button class="rate down" name="rating" value="{% if outfit.rating == -1 %}0{% else %}-1{% endif %}" aria-pressed="{% if outfit.rating == -1 %}true{% else %}false{% endif %}" aria-label="{% translate 'Dislike' %}" title="{% translate 'Dislike' %}">{% include "wardrobe/icons/thumb.html" %}</button>
+          </form>
+          {% if outfit.has_archived_items and not outfit.worn_today %}
+            <p class="muted wear">{% translate "You no longer have all these clothes." %}</p>
+          {% else %}
+            <form class="wear" data-wear action="{% url 'wardrobe:outfit_wear' outfit.pk %}{% if search %}?q={{ search|urlencode:'' }}{% endif %}" method="post">
+              {% csrf_token %}
+              <button class="button quiet wide" {% if outfit.worn_today %}disabled{% endif %}>{% if outfit.worn_today %}{% translate "Worn today" %}{% else %}{% translate "I wore this today" %}{% endif %}</button>
+            </form>
+          {% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+  <dialog class="dialog" aria-labelledby="wear-question" data-wear-dialog data-location-url="{% url 'wardrobe:set_location' %}">
+    <form method="dialog" class="stack">
+      <h2 id="wear-question">{% translate "Did you wear this outfit today?" %}</h2>
+      <button class="button wide" value="yes">{% translate "Yes, I wore it" %}</button>
+      <button class="button quiet wide" value="no">{% translate "No" %}</button>
+    </form>
+  </dialog>
+{% else %}
+  <div class="empty">
+    {% include "wardrobe/icons/hanger.html" %}
+    <h1>{% translate "You have no outfits yet" %}</h1>
+    <p class="muted">{% translate "Choose clothes that go well together and save them as an outfit." %}</p>
+    <a class="button" href="{% url 'wardrobe:outfit_add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "New outfit" %}</a>
+  </div>
+{% endif %}
+{% endblock %}
+{% block scripts %}<script src="{% static 'wardrobe/filters.js' %}" defer></script><script src="{% static 'wardrobe/outfits.js' %}" defer></script>{% endblock %}

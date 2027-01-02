@@ -10,6 +10,8 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import sys
+import tempfile
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -120,7 +122,7 @@ LANGUAGES = [
     ("es", "Spanish"),
 ]
 
-TIME_ZONE = "UTC"
+TIME_ZONE = "Europe/Madrid"
 
 USE_I18N = True
 
@@ -142,3 +144,52 @@ STORAGES = {
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+# Logging configuration
+TESTING = "test" in sys.argv
+if TESTING:
+    # Tests write to a temporary folder, deleted at the end, and never to the real logs
+    TEST_LOGS = tempfile.TemporaryDirectory()
+    LOG_DIR = Path(TEST_LOGS.name)
+else:
+    LOG_DIR = BASE_DIR / "logs"
+    LOG_DIR.mkdir(exist_ok=True)
+
+
+def log_file(name):
+    return {
+        "class": "logging.handlers.RotatingFileHandler",
+        "filename": LOG_DIR / name,
+        "maxBytes": 1024 * 1024 * 1,  # 1 MB
+        "backupCount": 5,
+        "delay": True,
+        "formatter": "simple",
+        "encoding": "utf-8",
+    }
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {"simple": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "simple"},
+        "web_file": log_file("web.log"),
+        "worker_file": log_file("worker.log"),
+    },
+    "loggers": {
+        "wardrobe": {"handlers": ["console", "web_file"], "level": "INFO"},
+        "accounts": {"handlers": ["console", "web_file"], "level": "INFO"},
+        "wardrobe.management": {
+            "handlers": ["console", "worker_file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        # Django already prints these. This also keeps the tracebacks in the file
+        "django.request": {"handlers": ["web_file"], "level": "WARNING"},
+    },
+}
+
+if TESTING:
+    LOGGING["handlers"]["console"] = {"class": "logging.NullHandler"}

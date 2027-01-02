@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load i18n static %}
 {% block content %}
-{% if items or request.GET.category or request.GET.season or request.GET.occasion %}
+{% if items or search or request.GET.category or request.GET.season or request.GET.occasion %}
   <div class="heading">
     <div>
       <h1>{% translate "My closet" %}</h1>
@@ -10,6 +10,8 @@
     <a class="button" href="{% url 'wardrobe:add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "Add clothing" %}</a>
   </div>
   <form class="filters" autocomplete="off" data-filters>
+    {% translate "Search clothes" as search_label %}
+    {% include "wardrobe/search.html" with label=search_label %}
     <select name="category" aria-label="{% translate 'Category' %}">
       <option value="">{% translate "All categories" %}</option>
       {% for value, label in categories %}<option value="{{ value }}" {% if value == request.GET.category %}selected{% endif %}>{{ label }}</option>{% endfor %}

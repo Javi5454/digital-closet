@@ -16,6 +16,14 @@
   <header class="bar">
     <div class="bar-inner">
       <a class="brand" href="/">{% include "wardrobe/icons/hanger.html" %}<span>{% translate "My closet" %}</span></a>
+      {% if user.is_authenticated %}
+        {% with page=request.resolver_match.url_name %}
+          <nav class="tabs">
+            <a href="{% url 'wardrobe:list' %}" {% if page == "list" %}aria-current="page"{% endif %}>{% translate "Clothes" %}</a>
+            <a href="{% url 'wardrobe:outfit_list' %}" {% if "outfit_" in page %}aria-current="page"{% endif %}>{% translate "Outfits" %}</a>
+          </nav>
+        {% endwith %}
+      {% endif %}
       <button type="button" class="theme-switch" role="switch" aria-checked="false" aria-label="{% translate 'Dark mode' %}" title="{% translate 'Dark mode' %}" data-theme-switch>
         <span>{% include "wardrobe/icons/sun.html" %}{% include "wardrobe/icons/moon.html" %}</span>
       </button>

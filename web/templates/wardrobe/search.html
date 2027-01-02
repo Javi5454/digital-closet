@@ -1,0 +1,5 @@
+{% load i18n %}
+<label class="search">
+  {% include "wardrobe/icons/search.html" %}
+  <input type="search" name="q" value="{{ request.GET.q }}" maxlength="100" placeholder="{{ label }}" aria-label="{{ label }}" enterkeyhint="search">
+</label>

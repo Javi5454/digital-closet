@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Delete this outfit?" %}{% endblock %}
+{% block content %}
+<div class="sheet">
+  <div class="outfit-photos">
+    {% for item in outfit.items.all %}<img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="{{ item.name }}">{% endfor %}
+  </div>
+  <div>
+    <h1>{% translate "Delete this outfit?" %}</h1>
+    {% if outfit.name %}<p><strong>{{ outfit.name }}</strong></p>{% endif %}
+    <p class="muted">{% translate "Your clothes stay in your closet. This cannot be undone." %}</p>
+    {% if wears %}<p class="muted">{% blocktranslate count total=wears %}You wore it {{ total }} time, and that history will be deleted too.{% plural %}You wore it {{ total }} times, and that history will be deleted too.{% endblocktranslate %}</p>{% endif %}
+  </div>
+  <form method="post" class="stack">
+    {% csrf_token %}
+    <button class="button danger wide">{% translate "Delete" %}</button>
+    <a class="button quiet wide" href="{% url 'wardrobe:outfit_edit' outfit.pk %}">{% translate "Cancel" %}</a>
+  </form>
+</div>
+{% endblock %}

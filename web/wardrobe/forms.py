@@ -5,7 +5,7 @@ from django.core.files.base import ContentFile
 from django.utils.translation import gettext_lazy as _
 from PIL import Image, ImageOps
 
-from wardrobe.models import Item, Occasion
+from wardrobe.models import Item, Occasion, Outfit
 
 MAX_IMAGE_SIZE = (1536, 1536)  # Maximum width and height for uploaded images
 
@@ -70,3 +70,32 @@ class OccasionForm(forms.ModelForm):
                 raise forms.ValidationError(_("You already have this occasion."))
 
         return name
+
+
+class OutfitForm(forms.ModelForm):
+    class Meta:
+        model = Outfit
+        fields = ["name", "items"]
+        widgets = {
+            "name": forms.TextInput(attrs={"placeholder": _("Optional")}),
+            "items": forms.CheckboxSelectMultiple,
+        }
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+        self.fields["items"].queryset = Item.objects.in_closet_of(user).order_by("-updated_at")
+        if self.instance.pk and self.instance.wears.exists():
+            del self.fields["items"]  # Other items would change what was worn in the past
+
+    def clean_items(self):
+        items = self.cleaned_data["items"]
+        others = Outfit.objects.filter(owner=self.user).exclude(pk=self.instance.pk)
+
+        # Repeated outfits would split their history
+        if any(
+            set(outfit.items.all()) == set(items) for outfit in others.prefetch_related("items")
+        ):
+            raise forms.ValidationError(_("You already have an outfit with these clothes."))
+
+        return items

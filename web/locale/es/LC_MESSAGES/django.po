@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-02 12:47+0000\n"
+"POT-Creation-Date: 2027-01-02 22:07+0100\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -14,11 +14,20 @@ msgstr ""
 msgid "My closet"
 msgstr "Mi armario"
 
-#: templates/base.html:19
+#: templates/base.html:22
+msgid "Clothes"
+msgstr "Prendas"
+
+#: templates/base.html:23 templates/wardrobe/outfit_list.html:3
+#: templates/wardrobe/outfit_list.html:8
+msgid "Outfits"
+msgstr "Conjuntos"
+
+#: templates/base.html:27
 msgid "Dark mode"
 msgstr "Modo oscuro"
 
-#: templates/base.html:34
+#: templates/base.html:42
 msgid "Log out"
 msgstr "Cerrar sesión"
 
@@ -36,19 +45,30 @@ msgstr "Usuario"
 msgid "Delete this item?"
 msgstr "¿Eliminar esta prenda?"
 
-#: templates/wardrobe/item_confirm_delete.html:9
+#: templates/wardrobe/item_confirm_delete.html:10
+#, python-format
+msgid ""
+"“%(name)s” will leave your closet. You wore it, so it will still appear in "
+"the outfits of your history."
+msgstr "«%(name)s» saldrá de tu armario. Como ya la has usado, seguirá apareciendo en los conjuntos de tu historial."
+
+#: templates/wardrobe/item_confirm_delete.html:12
 #, python-format
 msgid "“%(name)s” and its photo will be deleted. This cannot be undone."
 msgstr "Se eliminarán «%(name)s» y su foto. Esta acción no se puede deshacer."
 
-#: templates/wardrobe/item_confirm_delete.html:13
+#: templates/wardrobe/item_confirm_delete.html:17
 #: templates/wardrobe/item_form.html:58
+#: templates/wardrobe/outfit_confirm_delete.html:17
+#: templates/wardrobe/outfit_form.html:8
 msgid "Delete"
 msgstr "Eliminar"
 
-#: templates/wardrobe/item_confirm_delete.html:14
+#: templates/wardrobe/item_confirm_delete.html:18
 #: templates/wardrobe/item_form.html:56
 #: templates/wardrobe/occasion_form.html:19
+#: templates/wardrobe/outfit_confirm_delete.html:18
+#: templates/wardrobe/outfit_form.html:51
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -57,7 +77,8 @@ msgid "Edit clothing"
 msgstr "Editar prenda"
 
 #: templates/wardrobe/item_form.html:3 templates/wardrobe/item_form.html:5
-#: templates/wardrobe/item_list.html:10 templates/wardrobe/item_list.html:54
+#: templates/wardrobe/item_list.html:10 templates/wardrobe/item_list.html:56
+#: templates/wardrobe/outfit_form.html:60
 msgid "Add clothing"
 msgstr "Añadir prenda"
 
@@ -91,6 +112,7 @@ msgstr "Temporadas"
 
 #: templates/wardrobe/item_form.html:55
 #: templates/wardrobe/occasion_form.html:18
+#: templates/wardrobe/outfit_form.html:52
 msgid "Save"
 msgstr "Guardar"
 
@@ -102,61 +124,182 @@ msgstr[0] "%(total)s prenda"
 msgstr[1] "%(total)s prendas"
 
 #: templates/wardrobe/item_list.html:13
+msgid "Search clothes"
+msgstr "Buscar prendas"
+
+#: templates/wardrobe/item_list.html:15
 msgid "Category"
 msgstr "Categoría"
 
-#: templates/wardrobe/item_list.html:14
+#: templates/wardrobe/item_list.html:16
 msgid "All categories"
 msgstr "Categorías"
 
-#: templates/wardrobe/item_list.html:17
+#: templates/wardrobe/item_list.html:19
 msgid "Season"
 msgstr "Temporada"
 
-#: templates/wardrobe/item_list.html:18
+#: templates/wardrobe/item_list.html:20
 msgid "All seasons"
 msgstr "Temporadas"
 
-#: templates/wardrobe/item_list.html:21
+#: templates/wardrobe/item_list.html:23
 msgid "Occasion"
 msgstr "Ocasión"
 
-#: templates/wardrobe/item_list.html:22
+#: templates/wardrobe/item_list.html:24
 msgid "All occasions"
 msgstr "Ocasiones"
 
-#: templates/wardrobe/item_list.html:25
+#: templates/wardrobe/item_list.html:27 templates/wardrobe/outfit_list.html:16
 msgid "Filter"
 msgstr "Filtrar"
 
-#: templates/wardrobe/item_list.html:26 templates/wardrobe/occasion_form.html:3
+#: templates/wardrobe/item_list.html:28 templates/wardrobe/occasion_form.html:3
 #: templates/wardrobe/occasion_form.html:7
 msgid "New occasion"
 msgstr "Nueva ocasión"
 
-#: templates/wardrobe/item_list.html:35
+#: templates/wardrobe/item_list.html:37
 msgid "Processing…"
 msgstr "Procesando…"
 
-#: templates/wardrobe/item_list.html:45
+#: templates/wardrobe/item_list.html:47
 msgid "Nothing matches these filters"
 msgstr "Ninguna prenda coincide con estos filtros"
 
-#: templates/wardrobe/item_list.html:46
+#: templates/wardrobe/item_list.html:48
 msgid "Clear filters"
 msgstr "Quitar filtros"
 
-#: templates/wardrobe/item_list.html:52
+#: templates/wardrobe/item_list.html:54 templates/wardrobe/outfit_form.html:58
 msgid "Your closet is empty"
 msgstr "Tu armario está vacío"
 
-#: templates/wardrobe/item_list.html:53
+#: templates/wardrobe/item_list.html:55
 msgid "Take a photo of a garment to add your first item."
 msgstr "Haz una foto a una prenda para añadirla a tu armario."
 
 #: templates/wardrobe/occasion_form.html:8
 msgid "Only you will see it. You can choose it when you add or edit clothing."
 msgstr "Solo la verás tú. Podrás elegirla al añadir o editar una prenda."
+
+#: templates/wardrobe/outfit_confirm_delete.html:3
+#: templates/wardrobe/outfit_confirm_delete.html:10
+msgid "Delete this outfit?"
+msgstr "¿Eliminar este conjunto?"
+
+#: templates/wardrobe/outfit_confirm_delete.html:12
+msgid "Your clothes stay in your closet. This cannot be undone."
+msgstr "Tus prendas seguirán en tu armario. Esta acción no se puede deshacer."
+
+#: templates/wardrobe/outfit_confirm_delete.html:13
+#, python-format
+msgid "You wore it %(total)s time, and that history will be deleted too."
+msgid_plural ""
+"You wore it %(total)s times, and that history will be deleted too."
+msgstr[0] "Lo has usado %(total)s vez, y ese historial también se eliminará."
+msgstr[1] "Lo has usado %(total)s veces, y ese historial también se eliminará."
+
+#: templates/wardrobe/outfit_form.html:3 templates/wardrobe/outfit_form.html:7
+msgid "Edit outfit"
+msgstr "Editar conjunto"
+
+#: templates/wardrobe/outfit_form.html:3 templates/wardrobe/outfit_form.html:7
+#: templates/wardrobe/outfit_list.html:11
+#: templates/wardrobe/outfit_list.html:74
+msgid "New outfit"
+msgstr "Nuevo conjunto"
+
+#: templates/wardrobe/outfit_form.html:21
+msgid "Choose the clothes you wear together."
+msgstr "Elige las prendas que llevas juntas."
+
+#: templates/wardrobe/outfit_form.html:38
+msgid ""
+"You already wore this outfit, so its clothes cannot change: that would "
+"change your history. To combine other clothes, create a new outfit."
+msgstr ""
+"Ya has usado este conjunto, así que sus prendas no se pueden cambiar: eso "
+"cambiaría tu historial. Para combinar otras prendas, crea un conjunto nuevo."
+
+#: templates/wardrobe/outfit_form.html:59
+msgid "Add some clothes first, and then combine them here."
+msgstr "Añade primero algunas prendas y luego combínalas aquí."
+
+#: templates/wardrobe/outfit_list.html:9
+#, python-format
+msgid "%(total)s outfit"
+msgid_plural "%(total)s outfits"
+msgstr[0] "%(total)s conjunto"
+msgstr[1] "%(total)s conjuntos"
+
+#: templates/wardrobe/outfit_list.html:14
+msgid "Search by outfit or clothing name"
+msgstr "Buscar por conjunto o prenda"
+
+#: templates/wardrobe/outfit_list.html:21
+msgid "No outfit matches your search"
+msgstr "Ningún conjunto coincide con tu búsqueda"
+
+#: templates/wardrobe/outfit_list.html:22
+msgid "Clear search"
+msgstr "Quitar búsqueda"
+
+#: templates/wardrobe/outfit_list.html:34
+msgid "The clothes of this outfit were deleted."
+msgstr "Las prendas de este conjunto se han eliminado."
+
+#: templates/wardrobe/outfit_list.html:41
+#, python-format
+msgid "Worn %(total)s time"
+msgid_plural "Worn %(total)s times"
+msgstr[0] "Usado %(total)s vez"
+msgstr[1] "Usado %(total)s veces"
+
+#: templates/wardrobe/outfit_list.html:41
+msgid "Not worn yet"
+msgstr "Aún sin usar"
+
+#: templates/wardrobe/outfit_list.html:47 wardrobe/models.py:141
+msgid "Like"
+msgstr "Me gusta"
+
+#: templates/wardrobe/outfit_list.html:48 wardrobe/models.py:139
+msgid "Dislike"
+msgstr "No me gusta"
+
+#: templates/wardrobe/outfit_list.html:51
+msgid "You no longer have all these clothes."
+msgstr "Ya no tienes todas estas prendas."
+
+#: templates/wardrobe/outfit_list.html:55
+msgid "Worn today"
+msgstr "Usado hoy"
+
+#: templates/wardrobe/outfit_list.html:55
+msgid "I wore this today"
+msgstr "Me lo he puesto hoy"
+
+#: templates/wardrobe/outfit_list.html:64
+msgid "Did you wear this outfit today?"
+msgstr "¿Te has puesto este conjunto hoy?"
+
+#: templates/wardrobe/outfit_list.html:65
+msgid "Yes, I wore it"
+msgstr "Sí, me lo he puesto"
+
+#: templates/wardrobe/outfit_list.html:66
+msgid "No"
+msgstr "No"
+
+#: templates/wardrobe/outfit_list.html:72
+msgid "You have no outfits yet"
+msgstr "Aún no tienes conjuntos"
+
+#: templates/wardrobe/outfit_list.html:73
+msgid "Choose clothes that go well together and save them as an outfit."
+msgstr "Elige prendas que combinen bien y guárdalas como un conjunto."
 
 #: wardrobe/forms.py:31
 msgid "Detect automatically"
@@ -170,118 +313,138 @@ msgstr "No se ha podido leer la imagen."
 msgid "You already have this occasion."
 msgstr "Ya tienes esta ocasión."
 
-#: wardrobe/models.py:10
+#: wardrobe/forms.py:80
+msgid "Optional"
+msgstr "Opcional"
+
+#: wardrobe/forms.py:99
+msgid "You already have an outfit with these clothes."
+msgstr "Ya tienes un conjunto con estas prendas."
+
+#: wardrobe/models.py:11
 msgid "daily"
 msgstr "diario"
 
-#: wardrobe/models.py:11
+#: wardrobe/models.py:12
 msgid "work"
 msgstr "trabajo"
 
-#: wardrobe/models.py:12
+#: wardrobe/models.py:13
 msgid "dinner"
 msgstr "cena"
 
-#: wardrobe/models.py:13
+#: wardrobe/models.py:14
 msgid "sports"
 msgstr "deporte"
 
-#: wardrobe/models.py:28 wardrobe/models.py:56
+#: wardrobe/models.py:29 wardrobe/models.py:62 wardrobe/models.py:146
 msgid "name"
 msgstr "nombre"
 
-#: wardrobe/models.py:47
+#: wardrobe/models.py:53
 msgid "Top"
 msgstr "Parte de arriba"
 
-#: wardrobe/models.py:48
+#: wardrobe/models.py:54
 msgid "Bottom"
 msgstr "Parte de abajo"
 
-#: wardrobe/models.py:49
+#: wardrobe/models.py:55
 msgid "Dress"
 msgstr "Vestido"
 
-#: wardrobe/models.py:50
+#: wardrobe/models.py:56
 msgid "Outerwear"
 msgstr "Abrigo"
 
-#: wardrobe/models.py:51
+#: wardrobe/models.py:57
 msgid "Shoes"
 msgstr "Zapatos"
 
-#: wardrobe/models.py:52
+#: wardrobe/models.py:58
 msgid "Bag"
 msgstr "Bolso"
 
-#: wardrobe/models.py:53
+#: wardrobe/models.py:59
 msgid "Jewelry"
 msgstr "Joyería"
 
-#: wardrobe/models.py:54
+#: wardrobe/models.py:60
 msgid "Accessory"
 msgstr "Accesorio"
 
-#: wardrobe/models.py:58
+#: wardrobe/models.py:64
 msgid "category"
 msgstr "categoría"
 
-#: wardrobe/models.py:61
+#: wardrobe/models.py:67
 msgid "occasions"
 msgstr "ocasiones"
 
-#: wardrobe/models.py:64
+#: wardrobe/models.py:70
 msgid "spring"
 msgstr "primavera"
 
-#: wardrobe/models.py:65
+#: wardrobe/models.py:71
 msgid "summer"
 msgstr "verano"
 
-#: wardrobe/models.py:66
+#: wardrobe/models.py:72
 msgid "autumn"
 msgstr "otoño"
 
-#: wardrobe/models.py:67
+#: wardrobe/models.py:73
 msgid "winter"
 msgstr "invierno"
 
-#: wardrobe/models.py:69
+#: wardrobe/models.py:75
 msgid "image"
 msgstr "imagen"
 
-#: wardrobe/models.py:79
+#: wardrobe/models.py:85
 msgid "Pending"
 msgstr "Pendiente"
 
-#: wardrobe/models.py:80
+#: wardrobe/models.py:86
 msgid "Ready"
 msgstr "Lista"
 
-#: wardrobe/models.py:81
+#: wardrobe/models.py:87
 msgid "Failed"
 msgstr "Error"
 
-#: wardrobe/models.py:84
+#: wardrobe/models.py:90
 msgid "status"
 msgstr "estado"
 
-#: wardrobe/models.py:87
+#: wardrobe/models.py:93
 msgid "cutout"
 msgstr "imagen sin fondo"
 
-#: wardrobe/models.py:90
+#: wardrobe/models.py:96
 msgid "show the original photo"
 msgstr "mostrar la foto original"
 
-#: wardrobe/models.py:92
+#: wardrobe/models.py:98
 msgid "Show the uploaded photo instead of the cutout"
 msgstr "Muestra la foto subida en lugar del recorte"
 
-#: wardrobe/models.py:96
+#: wardrobe/models.py:102
 msgid "embedding"
 msgstr "embedding"
 
-#: wardrobe/models.py:96
+#: wardrobe/models.py:102
 msgid "Embedding vector for the item"
 msgstr "Vector de embedding de la prenda"
+
+#: wardrobe/models.py:106
+msgid "archived"
+msgstr "archivada"
+
+#: wardrobe/models.py:108
+msgid "Deleted by its owner, but kept because it is part of the history"
+msgstr "Eliminada por su dueña, pero conservada porque forma parte del historial"
+
+#: wardrobe/models.py:140
+msgid "No rating"
+msgstr "Sin valorar"

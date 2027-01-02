@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% if form.instance.pk %}{% translate "Edit outfit" %}{% else %}{% translate "New outfit" %}{% endif %}{% endblock %}
+{% block content %}
+{% if form.instance.pk or form.items.field.queryset %}
+  <div class="heading">
+    <h1>{% if form.instance.pk %}{% translate "Edit outfit" %}{% else %}{% translate "New outfit" %}{% endif %}</h1>
+    {% if form.instance.pk %}<a class="button danger" href="{% url 'wardrobe:outfit_delete' form.instance.pk %}">{% translate "Delete" %}</a>{% endif %}
+  </div>
+  <form method="post" class="fields">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    <div class="outfit-name">
+      <div class="group">
+        <div class="row"><label for="{{ form.name.id_for_label }}">{{ form.name.label|capfirst }}</label>{{ form.name }}</div>
+      </div>
+      {{ form.name.errors }}
+    </div>
+    {% if form.items %}
+      <div role="group" aria-labelledby="outfit-help">
+        <p class="muted picker-help" id="outfit-help">{% translate "Choose the clothes you wear together." %}</p>
+        {{ form.items.errors }}
+        <div class="grid picker">
+          {% for option in form.items %}
+            {% with item=option.data.value.instance %}
+              <label class="card">
+                {{ option.tag }}
+                <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="" loading="lazy">
+                <strong>{{ item.name }}</strong>
+                <span class="muted">{{ item.get_category_display }}</span>
+              </label>
+            {% endwith %}
+          {% endfor %}
+        </div>
+      </div>
+    {% else %}
+      <div>
+        <p class="muted picker-help">{% translate "You already wore this outfit, so its clothes cannot change: that would change your history. To combine other clothes, create a new outfit." %}</p>
+        <div class="grid">
+          {% for item in form.instance.items.all %}
+            <div class="card">
+              <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="" loading="lazy">
+              <strong>{{ item.name }}</strong>
+              <span class="muted">{{ item.get_category_display }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+    <div class="picker-actions">
+      <a class="button quiet" href="{% url 'wardrobe:outfit_list' %}">{% translate "Cancel" %}</a>
+      <button class="button">{% translate "Save" %}</button>
+    </div>
+  </form>
+{% else %}
+  <div class="empty">
+    {% include "wardrobe/icons/hanger.html" %}
+    <h1>{% translate "Your closet is empty" %}</h1>
+    <p class="muted">{% translate "Add some clothes first, and then combine them here." %}</p>
+    <a class="button" href="{% url 'wardrobe:add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "Add clothing" %}</a>
+  </div>
+{% endif %}
+{% endblock %}

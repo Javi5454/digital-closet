@@ -24,21 +24,24 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, once, **options):
+        start = time.monotonic()
+        logger.info("Loading the models...")
         tagging.get_clip()
         ai.get_session()  # Initialize the session
+        logger.info("Worker ready in %.1f s", time.monotonic() - start)
         while True:
             item = Item.objects.filter(status=Item.Status.PENDING).order_by("updated_at").first()
 
             if item:
-                logger.info(f"Processing item {item.pk}...")
                 self.process_item(item)
-                logger.info(f"Finished processing item {item.pk}.")
             elif once:
                 return
             else:
                 time.sleep(WAIT_SECONDS)
 
     def process_item(self, item):
+        start = time.monotonic()
+        logger.info("Processing item %s...", item.pk)
         # Only matches while the item exists and still has the photo we are processing
         same_photo = Item.objects.filter(pk=item.pk, image=item.image.name)
 
@@ -52,6 +55,7 @@ class Command(BaseCommand):
 
                 fresh_item = same_photo.first()
                 if fresh_item is None:
+                    logger.info("Item %s was deleted or has a new photo: result ignored", item.pk)
                     return
 
                 fields = ["cutout", "status", "updated_at", "embedding"]
@@ -74,6 +78,8 @@ class Command(BaseCommand):
                 fresh_item.cutout = ContentFile(buffer.getvalue(), name="cutout.jpg")
                 fresh_item.status = Item.Status.READY
                 fresh_item.save(update_fields=fields)
+                seconds = time.monotonic() - start
+                logger.info("Item %s ready in %.1f s: %s", item.pk, seconds, fresh_item.category)
         except Exception:
             logger.exception("Failed to process item %s", item.pk)
             same_photo.update(status=Item.Status.FAILED)

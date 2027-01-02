@@ -45,16 +45,15 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 
 **You learn:** pretrained models, embeddings, zero-shot classification.
 
-### Phase 4: history and weather
+### Phase 4: history and weather ([guide](day-04/history-and-weather.md))
 
-- [ ] Outfits: a combination of items
-- [ ] "I wore this today"
-- [ ] Like and dislike
-- [ ] Upload a photo of an outfit
-- [ ] Weather for the phone's location
-- [ ] Set up Django `LOGGING`: to the console and to a file that rotates so it cannot fill the disk
-- [ ] Log errors with their traceback, and key events: logins, uploads, worn items and weather requests
-- [ ] Add the same logging to the upload worker from phase 3
+- [x] Outfits: a combination of items
+- [x] "I wore this today"
+- [x] Like and dislike
+- [x] Weather for the phone's location
+- [x] Set up Django `LOGGING`: to the console and to a file that rotates so it cannot fill the disk
+- [x] Log errors with their traceback, and key events: logins, uploads, worn items and weather requests
+- [x] Add the same logging to the upload worker from phase 3
 
 **You learn:** how to collect data that a model can learn from later.
 
@@ -89,6 +88,7 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 
 ## Later
 
+- [ ] Upload a photo of an outfit
 - [ ] Fine-tune your own clothing classifier on the Mac, and compare it with FashionCLIP
 - [ ] Train a ranking model on the history and feedback
 - [ ] Better try-on: masks, resolution, accessories

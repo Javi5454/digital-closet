@@ -6,7 +6,11 @@
   <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="">
   <div>
     <h1>{% translate "Delete this item?" %}</h1>
+    {% if item.was_worn %}
+    <p class="muted">{% blocktranslate with name=item.name %}“{{ name }}” will leave your closet. You wore it, so it will still appear in the outfits of your history.{% endblocktranslate %}</p>
+    {% else %}
     <p class="muted">{% blocktranslate with name=item.name %}“{{ name }}” and its photo will be deleted. This cannot be undone.{% endblocktranslate %}</p>
+    {% endif %}
   </div>
   <form method="post" class="stack">
     {% csrf_token %}
