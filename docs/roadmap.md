@@ -1,6 +1,6 @@
 # Roadmap
 
-Where the project is going. **First version: January 6, 2027.** Updated on December 29, 2026.
+Where the project is going. **First version: January 6, 2027.** Updated on January 2, 2027.
 
 Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**, never its privacy or tests.
 
@@ -10,8 +10,8 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 |---|---|---|---|
 | 1. Try-on test | Dec 26 | Know if the server can do try-on | Done |
 | 2. Accounts and wardrobe | Dec 27 | Log in and manage clothes | Done |
-| 3. Smart uploads | Dec 28–29 | Photos get cleaned and tagged | Next |
-| 4. History and weather | Dec 30–31 | Record what is worn | |
+| 3. Smart uploads | Dec 28–29 | Photos get cleaned and tagged | Done |
+| 4. History and weather | Dec 30–31 | Record what is worn | Next |
 | 5. Suggestions | Jan 1 | Propose outfits | |
 | 6. Try-on in the app | Jan 2–3 | See an outfit on your own photo | |
 | 7. Deploy | Jan 4–5 | Running on the server | |
@@ -36,10 +36,12 @@ Tick the boxes as you go. If time runs short, cut from the **bottom of a phase**
 ### Phase 3: smart uploads ([guide](day-03/smart-uploads.md))
 
 - [x] Remove the background of garment photos
-- [ ] Suggest category, season and occasion with FashionCLIP, which the user can correct
-- [ ] Store an **embedding** (a list of numbers describing the image) for each item
-- [ ] Filter the closet by category, season and occasion
-- [ ] Let users add their own occasions from the app
+- [x] Suggest category, season and occasion with FashionCLIP, which the user can correct
+- [x] Store an **embedding** (a list of numbers describing the image) for each item
+- [x] Filter the closet by category, season and occasion
+- [x] Let users add their own occasions from the app
+- [x] Measure the tags on 15 photos kept apart: category 15/15, occasion 13/15, seasons 9/11
+- [x] Choose between the cutout and the original photo
 
 **You learn:** pretrained models, embeddings, zero-shot classification.
 

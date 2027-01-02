@@ -9,7 +9,26 @@ if (picker) {
   const detail = hint.querySelector("span");
   const change = picker.querySelector(".photo-change");
   const initial = { src: preview.getAttribute("src"), title: title.textContent, detail: detail.textContent };
+  const version = document.querySelector("[data-photo-version]");
+  const showOriginal = version?.querySelector("input");
   let objectUrl = null;
+
+  function versionUrl(original) {
+    const url = new URL(initial.src, location.href);
+    url.searchParams.set("version", original ? "original" : "cutout");
+    return url.href;
+  }
+
+  // Preview the cutout or the original. The choice is stored with "Save".
+  function updateVersion() {
+    initial.src = versionUrl(showOriginal.checked);
+    if (!objectUrl) preview.src = initial.src;
+  }
+
+  // Load both versions in advance, so the preview changes at once
+  if (showOriginal) {
+    for (const original of [true, false]) new Image().src = versionUrl(original);
+  }
 
   function show(hasPreview, hasPhoto) {
     preview.hidden = !hasPreview;
@@ -21,6 +40,8 @@ if (picker) {
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = null;
     const file = input.files[0];
+    // A new photo has no cutout yet, so there is nothing to choose
+    if (version) version.hidden = Boolean(file);
     if (file) {
       objectUrl = URL.createObjectURL(file);
       preview.src = objectUrl;
@@ -44,6 +65,8 @@ if (picker) {
   });
 
   input.addEventListener("change", update);
+  showOriginal?.addEventListener("change", updateVersion);
   // After going back, the browser may restore the chosen file
   if (input.files.length) update();
+  else if (showOriginal && showOriginal.checked !== showOriginal.defaultChecked) updateVersion();
 }

@@ -17,6 +17,11 @@
       {{ form.image }}
     </div>
     {{ form.image.errors }}
+    {% if form.show_original %}
+      <div class="chips photo-version" data-photo-version>
+        <label>{{ form.show_original }}{% translate "Show the original photo" %}</label>
+      </div>
+    {% endif %}
   </div>
 
   <div class="fields">

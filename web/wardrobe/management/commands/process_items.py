@@ -6,8 +6,8 @@ from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
 from PIL import Image
 
-from wardrobe import ai
-from wardrobe.models import Item
+from wardrobe import ai, tagging
+from wardrobe.models import SEASONS, Item, Occasion
 
 logger = logging.getLogger(__name__)
 WAIT_SECONDS = 2
@@ -24,6 +24,7 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args, once, **options):
+        tagging.get_clip()
         ai.get_session()  # Initialize the session
         while True:
             item = Item.objects.filter(status=Item.Status.PENDING).order_by("updated_at").first()
@@ -46,14 +47,33 @@ class Command(BaseCommand):
                 cutout = ai.remove_background(photo.convert("RGB"))
                 buffer = BytesIO()
                 cutout.save(buffer, format="JPEG", quality=90)
+                embedding = tagging.embed_image(cutout)
+                category = tagging.guess_category(embedding)
 
                 fresh_item = same_photo.first()
                 if fresh_item is None:
                     return
 
+                fields = ["cutout", "status", "updated_at", "embedding"]
+                fresh_item.embedding = embedding
+
+                # Only fill what is empty: a person's choice always wins
+                if not fresh_item.category:
+                    fresh_item.category = category
+                    fields.append("category")
+
+                if not any(getattr(fresh_item, season) for season in SEASONS):
+                    for season in tagging.guess_season(fresh_item.category, embedding):
+                        setattr(fresh_item, season, True)
+                        fields.append(season)
+
+                if not fresh_item.occasions.exists():
+                    name = tagging.guess_occasion(embedding)
+                    fresh_item.occasions.add(*Occasion.objects.filter(owner=None, name=name))
+
                 fresh_item.cutout = ContentFile(buffer.getvalue(), name="cutout.jpg")
                 fresh_item.status = Item.Status.READY
-                fresh_item.save(update_fields=["cutout", "status", "updated_at"])
+                fresh_item.save(update_fields=fields)
         except Exception:
             logger.exception("Failed to process item %s", item.pk)
             same_photo.update(status=Item.Status.FAILED)

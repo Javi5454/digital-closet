@@ -2,7 +2,7 @@
 
 A self-hosted wardrobe app with AI: upload your clothes, get outfit suggestions and see yourself wearing them. It is also a project for learning machine learning and deep learning.
 
-**Status:** accounts and the wardrobe work; try-on runs as a separate test. See the [roadmap](docs/roadmap.md) for what comes next.
+**Status:** accounts, the wardrobe and automatic tagging work; try-on runs as a separate test. See the [roadmap](docs/roadmap.md) for what comes next.
 
 ## Planned features
 

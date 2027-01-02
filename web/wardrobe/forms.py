@@ -2,7 +2,6 @@ from io import BytesIO
 
 from django import forms
 from django.core.files.base import ContentFile
-from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 from PIL import Image, ImageOps
 
@@ -23,14 +22,16 @@ class ItemForm(forms.ModelForm):
             "autumn",
             "winter",
             "image",
+            "show_original",
         ]
         widgets = {"image": forms.FileInput, "occasions": forms.CheckboxSelectMultiple}
 
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["occasions"].queryset = Occasion.objects.filter(
-            Q(owner__isnull=True) | Q(owner=user)
-        )
+        self.fields["category"].choices = [("", _("Detect automatically")), *Item.Category.choices]
+        self.fields["occasions"].queryset = Occasion.objects.visible_to(user)
+        if not self.instance.cutout:
+            del self.fields["show_original"]  # There is nothing to choose yet
 
     def clean_image(self):
         if "image" not in self.changed_data:
@@ -50,3 +51,22 @@ class ItemForm(forms.ModelForm):
         buffer = BytesIO()
         image.save(buffer, format="JPEG", quality=85)
         return ContentFile(buffer.getvalue(), name=uploaded_image.name)
+
+
+class OccasionForm(forms.ModelForm):
+    class Meta:
+        model = Occasion
+        fields = ["name"]
+
+    def __init__(self, *args, user, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+    def clean_name(self):
+        name = self.cleaned_data["name"]
+
+        for occassion in Occasion.objects.visible_to(self.user):
+            if name.casefold() in (occassion.name.casefold(), str(occassion).casefold()):
+                raise forms.ValidationError(_("You already have this occasion."))
+
+        return name

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block content %}
-{% if items %}
+{% if items or request.GET.category or request.GET.season or request.GET.occasion %}
   <div class="heading">
     <div>
       <h1>{% translate "My closet" %}</h1>
@@ -9,18 +9,43 @@
     </div>
     <a class="button" href="{% url 'wardrobe:add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "Add clothing" %}</a>
   </div>
-  <ul class="grid">
-    {% for item in items %}
-      <li>
-        <a class="card" href="{% url 'wardrobe:edit' item.pk %}">
-          {# The version changes on every edit, so the browser never shows an old photo #}
-          <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="" loading="lazy">
-          <strong>{{ item.name }}</strong>
-          <span class="muted">{{ item.get_category_display }}</span>
-        </a>
-      </li>
-    {% endfor %}
-  </ul>
+  <form class="filters" autocomplete="off" data-filters>
+    <select name="category" aria-label="{% translate 'Category' %}">
+      <option value="">{% translate "All categories" %}</option>
+      {% for value, label in categories %}<option value="{{ value }}" {% if value == request.GET.category %}selected{% endif %}>{{ label }}</option>{% endfor %}
+    </select>
+    <select name="season" aria-label="{% translate 'Season' %}">
+      <option value="">{% translate "All seasons" %}</option>
+      {% for value, label in seasons %}<option value="{{ value }}" {% if value == request.GET.season %}selected{% endif %}>{{ label|capfirst }}</option>{% endfor %}
+    </select>
+    <select name="occasion" aria-label="{% translate 'Occasion' %}">
+      <option value="">{% translate "All occasions" %}</option>
+      {% for occasion in occasions %}{% with value=occasion.pk|stringformat:"d" %}<option value="{{ value }}" {% if value == request.GET.occasion %}selected{% endif %}>{{ occasion|capfirst }}</option>{% endwith %}{% endfor %}
+    </select>
+    <noscript><button>{% translate "Filter" %}</button></noscript>
+    <a href="{% url 'wardrobe:occasion_add' %}">{% include "wardrobe/icons/plus.html" %}{% translate "New occasion" %}</a>
+  </form>
+  {% if items %}
+    <ul class="grid">
+      {% for item in items %}
+        <li>
+          <a class="card" href="{% url 'wardrobe:edit' item.pk %}">
+            {# The version changes on every edit, so the browser never shows an old photo #}
+            <img src="{% url 'wardrobe:image' item.pk %}?v={{ item.updated_at|date:'U' }}" alt="" loading="lazy">
+            {% if item.status == item.Status.PENDING %}<span class="badge">{% translate "Processing…" %}</span>{% endif %}
+            <strong>{{ item.name }}</strong>
+            <span class="muted">{{ item.get_category_display }}</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="empty">
+      {% include "wardrobe/icons/hanger.html" %}
+      <h2>{% translate "Nothing matches these filters" %}</h2>
+      <a class="button quiet" href="{% url 'wardrobe:list' %}">{% translate "Clear filters" %}</a>
+    </div>
+  {% endif %}
 {% else %}
   <div class="empty">
     {% include "wardrobe/icons/hanger.html" %}
@@ -30,3 +55,4 @@
   </div>
 {% endif %}
 {% endblock %}
+{% block scripts %}<script src="{% static 'wardrobe/filters.js' %}" defer></script>{% endblock %}

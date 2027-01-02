@@ -31,6 +31,7 @@ def prepare_item_files(sender, instance, update_fields=None, **kwargs):
         instance.status = Item.Status.PENDING
         instance.cutout = ""
         instance.embedding = None
+        instance.show_original = False  # That choice was about the old photo
 
 
 @receiver(post_save, sender=Item)
